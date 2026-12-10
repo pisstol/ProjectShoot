@@ -2,6 +2,8 @@ package com.freepizza4lyf.ProjectFlight.entities;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
+import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 
 
@@ -18,29 +20,47 @@ public class Player extends Entity{
         super(height,width,position, velocity);
     }
 
-    @Override
-    public void update(float delta){
+    //@Override
+    public void update(float delta,Rectangle rect){
         super.update(delta);
-        handleInput();
+        handleInput(delta);
+        position.x = MathUtils.clamp(position.x,0f,Gdx.graphics.getWidth() - width);
+        position.y = MathUtils.clamp(position.y, 0f, Gdx.graphics.getHeight() - height);
+        hitBox.setPosition(position);
+        RectCollisionCheck(rect);
     }
 
-    public void handleInput(){
+    public void handleInput(float delta){
         velocity.set(0,0);
 
         if(Gdx.input.isKeyPressed(Keys.W)){
-            velocity.y += 1;
+            velocity.y += 1 * delta;
         }
         if(Gdx.input.isKeyPressed(Keys.S)){
-            velocity.y -= 1;
+            velocity.y -= 1 * delta;
         }
         if(Gdx.input.isKeyPressed(Keys.A)){
-            velocity.x -= 1;
+            velocity.x -= 1 * delta;
         }
         if(Gdx.input.isKeyPressed(Keys.D)){
-            velocity.x += 1;
+            velocity.x += 1 * delta;
         }
         if(velocity.len2() > 0){
             velocity.nor().scl(moveSpeed);
         }
+    }
+
+    public boolean RectCollisionCheck(Rectangle rect){
+        if (hitBox.overlaps(rect)){
+            GrowInSize();
+            return true;
+        }
+        return false;
+    }
+
+    public void GrowInSize(){
+        height += 5;
+        width += 5;
+        hitBox.setSize(height,width);
     }
 }
