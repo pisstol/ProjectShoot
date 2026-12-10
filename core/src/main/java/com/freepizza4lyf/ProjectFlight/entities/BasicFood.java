@@ -25,10 +25,7 @@ public class BasicFood extends Entity {
     public boolean RectCollisionCheck(Rectangle rect){
         if (hitBox.overlaps(rect) && isVisible){
             isVisible = false;
-            hitBox.setPosition(new Vector2(0,0));
-            height = 0;
-            width = 0;
-            hitBox.setSize(height,width);
+            hitBox.setSize(0,0);
             hitBox.setPosition(0,0);
             return true;
         }

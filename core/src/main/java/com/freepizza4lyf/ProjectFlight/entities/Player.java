@@ -21,13 +21,12 @@ public class Player extends Entity{
     }
 
     //@Override
-    public void update(float delta,Rectangle rect){
+    public void update(float delta){
         super.update(delta);
         handleInput(delta);
         position.x = MathUtils.clamp(position.x,0f,Gdx.graphics.getWidth() - width);
         position.y = MathUtils.clamp(position.y, 0f, Gdx.graphics.getHeight() - height);
         hitBox.setPosition(position);
-        RectCollisionCheck(rect);
     }
 
     public void handleInput(float delta){
