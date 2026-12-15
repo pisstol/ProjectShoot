@@ -15,6 +15,7 @@ import lombok.Setter;
 public class Player extends Entity{
 
     protected float moveSpeed = 200f;
+    protected int score = 0;
 
     public Player(int height, int width, Vector2 position, Vector2 velocity){
         super(height,width,position, velocity);
@@ -58,8 +59,10 @@ public class Player extends Entity{
     }
 
     public void GrowInSize(){
+        score += 1;
         height += 5;
         width += 5;
+        moveSpeed += 10;
         hitBox.setSize(height,width);
     }
 }
